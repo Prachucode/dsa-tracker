@@ -2,17 +2,18 @@ import {Worker} from "bullmq";
 
 import { Problem } from "../models/problemmodel.js";
 
-import User from "../models/profilemodel.js";
+import {User} from "../models/profilemodel.js";
 
 import { fetchCodeforcesData } from "../services/cfservices.js";
 
-import { cfnormalizer } from "../utils/cfnormalizer.js";
+import { cfnormalizer } from "../normalizers/cfnormalizer.js";
 
-import { redisconnection } from "../config/bullmq.js";
+import ioredis from "ioredis"
+const redisconnection = new ioredis({maxRetriesPerRequest: null});
 
 import { updateStreak } from "../services/streakservice.js";
 import { invalidatecache } from "../utils/redisutils.js";
-
+import { syncQueue } from "../queues/syncqueue.js";
 export const syncWorker = new Worker(
     "syncQueue",
     async (job) => {
@@ -70,5 +71,8 @@ export const syncWorker = new Worker(
     }catch(error){
         console.error("Error in sync worker:", error);
     }
+},
+{
+  connection: redisconnection,
 }
 )

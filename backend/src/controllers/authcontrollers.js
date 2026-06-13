@@ -1,7 +1,7 @@
 import { User } from "../models/profilemodel.js"
 import jwt from 'jsonwebtoken'
 import updateStreak from "../utils/streakcounter.js"
-import { generaterefreshtoken } from "../utils/refreshtoken.js"
+import { generateRefreshToken } from "../utils/refreshtoken.js"
 // this controls the whole logic 
 const registeruser = async (req, res) => {
     try{

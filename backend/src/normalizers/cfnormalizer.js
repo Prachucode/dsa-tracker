@@ -2,7 +2,7 @@
 
 export const cfnormalizer = (submission, userId) => {
     const problem = submission.problem
-
+// read api docs to be able to write this part of code
     return{
         user: userId,
 

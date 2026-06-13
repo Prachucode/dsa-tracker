@@ -1,3 +1,9 @@
+// basic api structure 
+// {
+//   data : {} -> payload 
+//   status : -> whether promise is resolved || rejected || pending 
+//   verdict : -> output after promise resolved 
+// } 
 export const
 fetchCodeforcesData =
 
@@ -7,10 +13,7 @@ async(handle)=>{ // handle is the codeforces username
 
   const response =
 
-  await fetch(
-
-`https://codeforces.com/api/user.status?handle=${handle}`
-  );
+  await fetch(`https://codeforces.com/api/user.status?handle=${handle}`);
 
   const data =
   await response

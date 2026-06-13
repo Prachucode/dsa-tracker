@@ -1,7 +1,7 @@
 import { Queue } from "bullmq";
+import ioredis from "ioredis";
 
-import { redisConnection } from "../config/bullmq.js";
-
+const redisconnection = new ioredis()
 export const syncQueue = new Queue("syncQueue", {
-  connection: redisConnection,
+  connection: redisconnection,
 });

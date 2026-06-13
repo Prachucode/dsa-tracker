@@ -1,7 +1,7 @@
-import User from
+import {User} from
 "../models/profilemodel.js";
 
-import Problem from
+import {Problem} from
 "../models/problemmodel.js";
 // will run this function after normlizing and after bulkwrite 
 export const
