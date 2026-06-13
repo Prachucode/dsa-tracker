@@ -2,6 +2,7 @@ import {Problem} from "../models/problemmodel.js";
 import { User } from "../models/profilemodel.js";
 import updateStreak from "../utils/streakcounter.js"
 
+import { syncQueue } from "../queues/syncqueue.js";
 // manual entry now -> later fetch the problem through api's
 export const createProblem =
   async (req, res) => {
@@ -26,10 +27,11 @@ export const createProblem =
           status,
           attempts,
           timeTaken,
-          notes,
+          note,
 
           user: req.user.id, // fetch from the jwt payload
         });
+        await invalidatecache(req.user._id) // invalidate cache after creating a problem
         updateStreak(req.user._id)
       return res.status(201).json({
         success: true,
@@ -105,7 +107,7 @@ export const deleteproblem = async(req,res) => {
         const problem = await Problem.findByIdAndDelete(req.params.id)
 
         if(!problem) return res.status(404).json({message: "Problem not found"})
-
+        await invalidatecache(req.user._id) // invalidate cache after deleting a problem
         res.status(201).json({
             message: 'Problem deleted'
         })
@@ -119,3 +121,46 @@ export const deleteproblem = async(req,res) => {
       })
     }
 }
+// 
+export const
+syncProblems =
+async(req,res)=>{
+
+ try{
+
+  const userId =
+  req.user.id; // serve as the job payload
+
+  await syncQueue
+  .add(
+
+   "codeforces-sync",
+
+   {
+    userId
+   }
+  );
+
+  return res
+  .status(200)
+  .json({
+
+   success:true,
+
+   message:
+   "Sync started"
+  });
+
+ }catch(error){
+
+  return res
+  .status(500)
+  .json({
+
+   success:false,
+
+   message:
+   error.message
+  });
+ }
+};

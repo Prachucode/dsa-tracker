@@ -1,0 +1,1 @@
+codeforces solved -> bull mq synq worker(processes for solved problems) -> (normalization layer btw)mongodbupdate -> socket io emit(updates the ui in real time)

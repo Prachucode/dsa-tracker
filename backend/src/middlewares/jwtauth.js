@@ -17,7 +17,7 @@ const protect = async(req, res, next) => {
     const decode = await util.promisify(jwt.verify(token, process.env.secret_str))
 
     // decode contains payload 
-    const problem = await Problem.findById(decodetoken.id)
+    const problem = await Problem.find({user: decode.id})
     
     // validating the token
     if(!problem) return res.status(400).json({message: 'user doesnot exist'})

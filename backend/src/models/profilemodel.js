@@ -80,7 +80,16 @@ const userschema = new mongoose.Schema(
           "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character",
       },
     },
-
+   // for codeforces handle
+   cfhandle: {
+    type: String,
+    required: [
+      true,
+      "Codeforces handle is required",
+    ],
+    unique: true,
+    trim: true,
+   },
     role: {
       type: String,
       enum: ["user", "admin"],
@@ -97,11 +106,6 @@ const userschema = new mongoose.Schema(
       default: 0,
     },
 
-    dailyGoal: {
-      type: Number,
-      default: 2,
-    },
-
     weakTopics: {
       type: [String],
       default: [],
@@ -109,7 +113,11 @@ const userschema = new mongoose.Schema(
    lastSolvedDate: {
     type: Date,
     required: true
-  } 
+  },
+    refreshToken: {
+      type: String,
+      default: null,
+    },
   },
   
   {

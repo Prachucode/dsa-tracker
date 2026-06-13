@@ -1,12 +1,13 @@
 import { User } from "../models/profilemodel.js"
 import jwt from 'jsonwebtoken'
 import updateStreak from "../utils/streakcounter.js"
+import { generaterefreshtoken } from "../utils/refreshtoken.js"
 // this controls the whole logic 
 const registeruser = async (req, res) => {
     try{
-  const {username, email, password} = req.body
+  const {username, email, password, cfhandle} = req.body
 
-  if(!username || !email || !password){
+  if(!username || !email || !password || !cfhandle){
     return res.status(400).json({ message: "All fields are imp"})
   }
 
@@ -21,11 +22,19 @@ const registeruser = async (req, res) => {
     username,
     email: email.toLowerCase(),
     password,
+    cfhandle,
     loggedin: false
   })
   const jwttoken = jwt.sign({id: user._id}, process.env.SECRET_STR,{ 
         expiry: process.env.expiresin
     })
+  const refreshToken = await generaterefreshtoken(user._id, res) // generate refresh token for the user and store it in the database
+
+  User.refreshToken = refreshToken
+
+  await setRefreshToken(refreshToken, res)
+
+  await User.save() // save the refresh token in the database for future use
   res.status(201).json({
     user: {id: user._id, email: user.email, username: user.username, jwttoken}
   })
@@ -79,9 +88,30 @@ try {
     email
   })
 
-  if(!user) res.status(400).json({
+  if(!user) return res.status(400).json({
     message: "login first"
   })
+
+  // destroy the refreshtoken 
+
+  const refreshtoken = res.cookie.refreshToken
+
+   if(refreshToken){
+
+  await User.findOneAndUpdate(
+
+   {
+    refreshToken
+   },
+
+   {
+    refreshToken: null// session end -> new tokens after login or reredgister
+   }
+  );
+ }
+
+ // remove from cookies
+ res.clearCookie('refreshToken')
 
   res.status(400).json({
     message: "logged out"
