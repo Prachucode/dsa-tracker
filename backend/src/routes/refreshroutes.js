@@ -5,6 +5,6 @@ from "express";
 const router =
 express.Router();
 
-router.route('/refresh').post(refreshaccesstoken)
+router.route('/refresh').get(refreshaccesstoken)
 
 export default router
