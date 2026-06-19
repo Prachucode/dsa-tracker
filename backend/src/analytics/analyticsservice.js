@@ -117,17 +117,17 @@ const totalsolved = difficultyStats.reduce((sum, element) => {
  element.count,
 
  percentage:
- totalSolved
+ totalsolved
  ? (
  element.count /
- totalSolved
+ totalsolved
  ) * 100
  : 0,
  };
  });
   
 
- return { ... result , totalSolved}
+ return { ... result , totalsolved}
 }
 
 

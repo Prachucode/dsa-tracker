@@ -12,10 +12,10 @@ const protect = async(req, res, next) => {
     }
     //check if token exist or not
     if(!token){
-        return res.status(400).json({message: 'Log in first'})
+        return next();
     }
     const decode = await util.promisify(jwt.verify(token, process.env.secret_str))
-
+    req.user = decode
     // decode contains payload 
     const problem = await Problem.find({user: decode.id})
     
@@ -23,7 +23,7 @@ const protect = async(req, res, next) => {
     if(!problem) return res.status(400).json({message: 'user doesnot exist'})
     
     //if every parameter is working 
-    next();
+    return next();
 }
 
 export default protect

@@ -2,39 +2,46 @@ import { User } from "../models/profilemodel.js"
 import jwt from 'jsonwebtoken'
 import updateStreak from "../utils/streakcounter.js"
 import { generateRefreshToken } from "../utils/refreshtoken.js"
+import { setRefreshToken } from "../utils/refreshtoken.js"
 // this controls the whole logic 
 const registeruser = async (req, res) => {
     try{
-  const {username, email, password, cfhandle} = req.body
+  const {name, email, password, cfhandle} = req.body
 
-  if(!username || !email || !password || !cfhandle){
+  if(!name || !email || !password || !cfhandle){
     return res.status(400).json({ message: "All fields are imp"})
+  }
+
+  // Validate password strength
+  const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+  if(!passwordRegex.test(password)){
+    return res.status(400).json({message: "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character"})
   }
 
   const existing = await User.findOne({email: email.toLowerCase()}) // email provided during reg
   if(existing){
-    return res.status(400).json({message: "user exists"})
+    return res.status(400).json({message: "user exists", existing})
   }
 
   // if above problems are not there 
   //creates the user according to the model stored in User
   const user = await User.create({
-    username,
+    name,
     email: email.toLowerCase(),
     password,
     cfhandle,
     loggedin: false
   })
   const jwttoken = jwt.sign({id: user._id}, process.env.SECRET_STR,{ 
-        expiry: process.env.expiresin
+        expiresIn: process.env.expiresin
     })
-  const refreshToken = await generaterefreshtoken(user._id, res) // generate refresh token for the user and store it in the database
+  const refreshToken = await generateRefreshToken(user._id) // generate refresh token for the user and store it in the database
 
-  User.refreshToken = refreshToken
+  user.refreshToken = refreshToken
 
   await setRefreshToken(refreshToken, res)
 
-  await User.save() // save the refresh token in the database for future use
+  await user.save() // save the refresh token in the database for future use
   res.status(201).json({
     user: {id: user._id, email: user.email, username: user.username, jwttoken}
   })

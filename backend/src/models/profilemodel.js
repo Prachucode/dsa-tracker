@@ -1,15 +1,14 @@
 import mongoose from "mongoose";
 import bcrypt from "bcrypt";
 
-const validateEmail = async function (email) {
+const validateEmail = function (email) {
   const emailRegex =
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   return emailRegex.test(email);
 };
 
-const validatePassword =
-  async function (password) {
+const validatePassword = function (password) {
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
@@ -48,11 +47,8 @@ const userschema = new mongoose.Schema(
       trim: true,
 
       validate: {
-        validator:
-          async function (value) {
-            return await validateEmail(
-              value
-            );
+        validator: function (value) {
+            return validateEmail(value);
           },
 
         message:
@@ -66,19 +62,7 @@ const userschema = new mongoose.Schema(
         true,
         "Password is required",
       ],
-      select: false,
-
-      validate: {
-        validator:
-          async function (value) {
-            return await validatePassword(
-              value
-            );
-          },
-
-        message:
-          "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character",
-      },
+      minlength: [8, "Password must be at least 8 characters long"],
     },
    // for codeforces handle
    cfhandle: {
@@ -86,9 +70,7 @@ const userschema = new mongoose.Schema(
     required: [
       true,
       "Codeforces handle is required",
-    ],
-    unique: true,
-    trim: true,
+    ]
    },
     role: {
       type: String,
@@ -112,7 +94,6 @@ const userschema = new mongoose.Schema(
     },
    lastSolvedDate: {
     type: Date,
-    required: true
   },
     refreshToken: {
       type: String,

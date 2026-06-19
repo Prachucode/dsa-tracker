@@ -3,11 +3,12 @@ import jwt from 'jsonwebtoken'
 import { User } from '../models/profilemodel.js'
 
 import util from 'util'
-export const refreshaccesstoken = async(req, res) => {
+export const refreshaccesstoken = async(req, res, next) => {
+    if(req.user) return next()
     try {
         const refreshToken = req.cookies.refreshToken;
         if(!refreshToken) {
-            return res.status(401).json({ message: "No refresh token provided" });
+            return res.status(401).json({ message: "Session expired, login again" });
         }
 
         const token = await util.promisify(jwt.verify(refreshToken, process.env.refresh_secret));
@@ -24,9 +25,7 @@ export const refreshaccesstoken = async(req, res) => {
           const accesstoken = jwt.sign({id: user._id}, process.env.SECRET_STR,{ 
                 expiry: process.env.expiresin
             })
-        return res.status(200).json({
-            accesstoken
-        })
+        return next()
         
 
     } catch (error) {
