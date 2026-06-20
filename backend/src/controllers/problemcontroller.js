@@ -1,7 +1,7 @@
 import {Problem} from "../models/problemmodel.js";
 import { User } from "../models/profilemodel.js";
-import updateStreak from "../utils/streakcounter.js"
-
+import {updateStreak} from "../services/streakservice.js"
+import { invalidatecache } from "../utils/redisutils.js";
 import { syncQueue } from "../queues/syncqueue.js";
 // manual entry now -> later fetch the problem through api's
 export const createProblem =
@@ -27,18 +27,21 @@ export const createProblem =
           status,
           attempts,
           timeTaken,
-          note,
+          notes,
 
           user: req.user.id, // fetch from the jwt payload
         });
-        await invalidatecache(req.user._id) // invalidate cache after creating a problem
-        updateStreak(req.user._id)
+        await invalidatecache(req.user.id) // invalidate cache after creating a problem
+        await updateStreak(req.user.id)
+
+        const user = await User.findById(req.user.id).select('streak')
+
       return res.status(201).json({
         success: true,
         message:
           "Problem created successfully",
         data: problem,
-        streakcount: User.streak
+        streakcount: user ? user.streak : 0
       });
     } catch (error) {
       return res.status(500).json({

@@ -19,4 +19,4 @@ export const setRefreshToken = async(refreshToken, res) => {
     });
 }
 
-// next we will create a refresh route => generated jwt token verify with database stored refresh token and cookie stored refresh token 
+// next we will create a route with middleware => generated jwt token verify with database stored refresh token and cookie stored refresh token 

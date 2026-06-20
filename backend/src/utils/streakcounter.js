@@ -21,7 +21,7 @@ const updateStreak =
     if (
       !user.lastSolvedDate
     ) {
-      user.currentStreak = 1;
+      user.streak = 1;
 
       user.longestStreak =
         1;
@@ -76,7 +76,7 @@ const updateStreak =
     user.longestStreak =
       Math.max(
         user.longestStreak,
-        user.currentStreak
+        user.streak
       );
 
     user.lastSolvedDate =

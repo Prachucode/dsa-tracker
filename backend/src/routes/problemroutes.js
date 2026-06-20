@@ -3,7 +3,7 @@ import { Router } from 'express'
 import {createProblem, readproblems, deleteproblem} from '../controllers/problemcontroller.js'
 import { limit } from '../middlewares/ratelimiter.js'
 
-import protect from '../middlewares/jwtauth.js'
+import {protect} from '../middlewares/jwtauth.js'
 const router = Router()
 
 router.route('/read').get(protect, readproblems)

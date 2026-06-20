@@ -8,7 +8,7 @@ const router = Router()
 router.route('/register').post(limit, registeruser)
 // route for logging in user
 router.route('/login').post(limit, loginuser)
-router.route('/logout').post(logoutuser)
+router.route('/logout').post(limit, logoutuser)
 //url -> http://localhost:4000/api/v1/users/register
 //url -> http://localhost:4000/api/v1/users/login
 

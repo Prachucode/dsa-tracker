@@ -12,6 +12,11 @@
 import mongoose from "mongoose";
 
 const problemschema = new mongoose.Schema({
+    problemId: {
+  type: String,
+  unique: true,
+  required: true,
+},
      title: {
         type: String,
         required: true,
@@ -70,6 +75,11 @@ const problemschema = new mongoose.Schema({
       notes: {
         type: String,
         default: "",
+      },
+
+      cfhandle: {
+        type: String,
+        default: null,
       },
 
       solvedAt: {

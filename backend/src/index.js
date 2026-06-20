@@ -17,9 +17,7 @@ const startserver = async() => {
 
      app.listen(process.env.PORT || 8000, () => {
         console.log(`server running`)
-     })
-     app.listen(process.env.redis_url ||' redis://localhost:6379', () => {
-        console.log(`redis server running on port: ${process.env.redis_port}`)
+        console.log(`REDIS SERVER IS RUNNING`)
      })
     } catch(error){
      console.log("Mongodb connection failed", error);

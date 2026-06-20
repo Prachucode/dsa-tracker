@@ -1,20 +1,20 @@
 import jwt from 'jsonwebtoken'
 import util from 'util'
 import {Problem} from '../models/problemmodel.js'
-const protect = async(req, res, next) => {
+export const protect = async(req, res, next) => {
 
     // get the token from the header part for validation
     // authorization is a custom header needed for protecting routes 
     const testtoken = req.headers.authorization
     let token;
-    if(testtoken && testtoken.startsWith('bearer')){
+    if(testtoken && testtoken.startsWith('Bearer')){
         token = testtoken.split(' ')[1];
     }
     //check if token exist or not
     if(!token){
         return next();
     }
-    const decode = await util.promisify(jwt.verify(token, process.env.secret_str))
+    const decode = jwt.verify(token, process.env.secret_str)
     req.user = decode
     // decode contains payload 
     const problem = await Problem.find({user: decode.id})

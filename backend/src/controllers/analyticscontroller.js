@@ -5,35 +5,26 @@ import { redis } from "../config/redis.js";
 import { getDifficultyAnalytics } from "../analytics/analyticsService.js";
 import { setcache } from "../utils/redisutils.js";
 import { getcache } from "../utils/redisutils.js";
+
+
 export const
 dashboardAnalytics =
 async (req, res) => {
-
+const userId = req.user.id
   try {
-    const cacheKey =
-`dashboard:
-${userId}`;
+    const cacheKey = `dashboard:${userId}`;
 
-const cachedData =
-
-await getcache(cacheKey);
-
+const cachedData = await getcache(cacheKey);
+console.log(cachedData)
 if(cachedData){
   return res.status(200).json({
-    dashboardAnalytics : JSON.parse(cachedData)
+    success: true,
+    data: cachedData,
   })
 }
   
-    const analytics =
-    await getDashboardAnalytics(
-      req.user.id
-    );
-  await setcache(
-
-   cacheKey,
-
-   analytics
-  );
+    const analytics = await getDashboardAnalytics(req.user.id);
+    await setcache(cacheKey, analytics);
     return res
       .status(200)
       .json({
@@ -54,28 +45,19 @@ if(cachedData){
 };
 
 export const difficultyanalytics = async(req,res) => {
+  const userId = req.user.id
     try {
-          const cacheKey =
-`difficultyanalytics:
-${userId}`;
+          const cacheKey = `difficultyanalytics:${userId}`;
 
-const cachedData =
-
-await getcache(cacheKey);
+const cachedData = await getcache(cacheKey);
 if(cachedData){
   return res.status(200).json({
-    difficultyanalytics : JSON.parse(cachedData)
+    success: true,
+    data: cachedData,
   })
 }
-        const data =
- await
- getDifficultyAnalytics(
-   req.user.id
- );
-await setcache(
- cacheKey,
- data
-);
+        const data = await getDifficultyAnalytics(req.user.id);
+        await setcache(cacheKey, data);
  return res
  .status(200)
  .json({
@@ -100,36 +82,19 @@ await setcache(
 export const
 topicAnalytics =
 async(req,res)=>{
-
+const userId = req.user.id
  try {
- const cacheKey =
-`topicanalytics:
-${userId}`;
+ const cacheKey = `topicanalytics:${userId}`;
 
-const cachedData =
-
-await getcache(cacheKey);
+const cachedData = await getcache(cacheKey);
 if(cachedData){
   return res.status(200).json({
-    topicanalytics : JSON.parse(cachedData)
+    success: true,
+    data: cachedData,
   })
 }
- const data =
- await
- getTopicAnalytics(
-  req.user.id
- );
-await setcache(
- cacheKey,
-
- JSON.stringify(
-  data
- ),
-
- {
-  EX:600
- }
-);
+ const data = await getTopicAnalytics(req.user.id);
+ await setcache(cacheKey, data);
  return res
  .status(200)
  .json({
@@ -156,7 +121,7 @@ await setcache(
 export const
 weaktopicanalytics =
 async(req,res)=>{
-
+const userId = req.user.id
  try {
 
  const cachekey = `weaktopis:${req.user.id}`
@@ -165,13 +130,13 @@ async(req,res)=>{
  const cachedata = await redis.get(cachekey)
  // if cache hit
  if(cachedata){
-  JSON.parse(cachedata)
+  const parsedData = JSON.parse(cachedata)
   return res
  .status(200)
  .json({
 
  success:true,
- cachedata
+ data: parsedData,
  
  });
  }
@@ -181,7 +146,7 @@ async(req,res)=>{
  getweaktopicanalytics(
   req.user.id
  );
- await redis.set(cachekey, JSON.stringify(data), EX, 600) 
+ await redis.set(cachekey, JSON.stringify(data), { EX: 600 }) 
  return res
  .status(200)
  .json({

@@ -74,11 +74,12 @@ const loginuser = async(req,res) =>{
       message: "invalid credentials"
     })
     const jwttoken = jwt.sign({id: user._id}, process.env.SECRET_STR,{ 
-        expiry: process.env.expiresin
+        expiresIn: process.env.expiresin
     })
     res.status(200).json({
       message: "user logged in",
-      user: {id: user._id, email: user.email, username: user.username}
+      user: {id: user._id, email: user.email, username: user.username}, 
+      jwttoken
     })
 
   } catch (error) {

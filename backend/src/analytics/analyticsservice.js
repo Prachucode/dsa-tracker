@@ -42,10 +42,10 @@ async (userId) => {
       user: userId,
     }),
 
-    User.findById(userId)
-      .select(
-        "currentStreak"
-      ),
+    // User.findById(userId)
+    //   .select(
+    //     "currentStreak"
+    //   ),
   ]);
 
   return {
@@ -55,8 +55,8 @@ async (userId) => {
     hardSolved,
     totalProblems,
     revisionDue,
-    currentStreak:
-      user.currentStreak,
+    // currentStreak:
+    //   user.currentStreak,
   };
 };
 

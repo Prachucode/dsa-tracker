@@ -19,7 +19,7 @@ try{
 
 export const setcache = async(cachekey, data) => {
     try{
-        await redis.set(cachekey, JSON.stringify(data), EX, 600)
+        await redis.set(cachekey, JSON.stringify(data), { EX: 600 })
     }catch(error){
         return error.message
     }
@@ -31,25 +31,10 @@ export const setcache = async(cachekey, data) => {
 export const invalidatecache = async(userid) => {
     try{
         await Promise.all([
-    redis.del(
-    `dashboard:
-    ${userId}`
-   ),
-
-   redis.del(
-    `weak-topics:
-    ${userId}`
-   ),
-
-   redis.del(
-    `topic-analysis:
-    ${userId}`
-   ),
-
-   redis.del(
-    `difficulty:
-    ${userId}`
-   )
+    redis.del(`dashboard:${userid}`),
+    redis.del(`difficultyanalytics:${userid}`),
+    redis.del(`topicanalytics:${userid}`),
+    redis.del(`weaktopis:${userid}`),
         ])
     }catch(error){
         return error.message

@@ -2,7 +2,7 @@ import { syncQueue } from "../queues/syncqueue.js"
 // this api will be called on every refresh and will be starting point of our background job
 export const syncrefresh = async(req, res) => {
     try{
-        const userId = '123'
+        const userId = req.user.id
             syncQueue.add('cfsync', {userId}, {
                 jobId: `syn-${userId}`, // idempotent key will help limit api calls 
                 removeOnComplete: true

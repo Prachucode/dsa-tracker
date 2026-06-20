@@ -28,16 +28,15 @@ export const syncWorker = new Worker(
 
    if(
     !user
-    ?.codeforcesHandle
+    ?.cfhandle
    ){
 
     return;
    }
 
    const submissions = await fetchCodeforcesData(
-    user.codeforcesHandle
+    user.cfhandle
    );
-
    const solved = submissions.filter(
     (submission) =>
       submission.verdict === "OK"
@@ -49,16 +48,19 @@ export const syncWorker = new Worker(
         submission, userId
       )
    );
-
+   console.log(normalized)
    await Problem.bulkWrite(
     normalized.map((problem) => ({
       updateOne: {  
         filter: {
-          _id: problem.problemId, // problemid from the codeforces api
+          problemId: problem.problemId, // problemid from the codeforces api
           user: userId
           },
         update: {
-          $set: problem // basically inserts a new problem document in the collection after normalized
+          $set: {
+            ...problem,
+            cfhandle: user.cfhandle
+          } // include user's cfhandle on the problem document
         },
         upsert: true
       }
