@@ -18,6 +18,6 @@ export const cfnormalizer = (submission, userId) => {
 
         status: "Solved",
 
-        createdAt: new Date(submission.creationTimeSeconds * 1000) // convert to milliseconds
+        solvedAt: new Date(submission.creationTimeSeconds * 1000) // convert to milliseconds
     }
 }

@@ -1,6 +1,6 @@
 import cron from "node-cron";
 import {User} from "../models/profilemodel.js";
-
+import { Problem } from "../models/problemmodel.js";
 // mainly we deal with javascript Date object 
 export const streakcron = () => {
     // cron.schedule method followed by a callback function
@@ -20,7 +20,7 @@ export const streakcron = () => {
              await User.updateMany(
         // condtion object 
           {
-            lastSolvedDate:
+            solvedAt:
               {
                 $lt:
                   yesterday, // filter 

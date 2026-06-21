@@ -18,7 +18,7 @@ async(userId)=>{
  })
  .sort({
 
-  createdAt:-1
+  solvedAt:-1
  });
 
  if(
@@ -48,7 +48,7 @@ async(userId)=>{
 
     new Date(
      problem
-     .createdAt
+     .solvedAt
     )
     .toDateString()
    );

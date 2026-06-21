@@ -3,6 +3,8 @@ import {
 } from "../analytics/analyticsService.js";
 import { redis } from "../config/redis.js";
 import { getDifficultyAnalytics } from "../analytics/analyticsService.js";
+import { getTopicAnalytics } from "../analytics/analyticsService.js";
+import { getweaktopicanalytics } from "../analytics/analyticsService.js";
 import { setcache } from "../utils/redisutils.js";
 import { getcache } from "../utils/redisutils.js";
 
@@ -50,6 +52,7 @@ export const difficultyanalytics = async(req,res) => {
           const cacheKey = `difficultyanalytics:${userId}`;
 
 const cachedData = await getcache(cacheKey);
+console.log(cachedData)
 if(cachedData){
   return res.status(200).json({
     success: true,

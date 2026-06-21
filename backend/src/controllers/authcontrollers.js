@@ -32,7 +32,7 @@ const registeruser = async (req, res) => {
     cfhandle,
     loggedin: false
   })
-  const jwttoken = jwt.sign({id: user._id}, process.env.SECRET_STR,{ 
+  const jwttoken = jwt.sign({id: user._id}, process.env.secret_str,{ 
         expiresIn: process.env.expiresin
     })
   const refreshToken = await generateRefreshToken(user._id) // generate refresh token for the user and store it in the database
@@ -73,7 +73,7 @@ const loginuser = async(req,res) =>{
     if(!ismatch) return res.status(400).json({
       message: "invalid credentials"
     })
-    const jwttoken = jwt.sign({id: user._id}, process.env.SECRET_STR,{ 
+    const jwttoken = jwt.sign({id: user._id}, process.env.secret_str,{ 
         expiresIn: process.env.expiresin
     })
     res.status(200).json({

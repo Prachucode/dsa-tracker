@@ -3,7 +3,7 @@ from "express";
 
 import protect
 from "../middlewares/jwtauth.js";
-
+import {refreshaccesstoken} from "../middlewares/refreshaccesstoken.js"
 import {
  dashboardAnalytics,
 } from
@@ -26,22 +26,22 @@ import {
 
 router.get(
  "/dashboard",
- protect,
+ protect, refreshaccesstoken,
  dashboardAnalytics
 );
 router.get(
  "/difficulty",
- protect,
+ protect, refreshaccesstoken,
  difficultyanalytics
 );
 router.get(
  "/topic",
- protect,
+ protect, refreshaccesstoken,
  topicAnalytics
 );
 router.get(
  "/weaktopic",
- protect,
+ protect, refreshaccesstoken,
  weaktopicanalytics
 );
 

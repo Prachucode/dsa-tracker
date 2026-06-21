@@ -1,17 +1,9 @@
-// user: {
-//         type:
-//           mongoose.Schema.Types
-//             .ObjectId,
 
-//         ref: "User",
-
-//         required: true,
-//       },
-//     } 
 
 import mongoose from "mongoose";
 
 const problemschema = new mongoose.Schema({
+     
     problemId: {
   type: String,
   unique: true,
@@ -64,7 +56,7 @@ const problemschema = new mongoose.Schema({
 
       attempts: {
         type: Number,
-        default: 0,
+        default: 1,
       },
 
     //   timeTaken: {
