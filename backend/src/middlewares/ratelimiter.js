@@ -1,5 +1,5 @@
 // middleware for api security
-
+// normal rate limiter for each server
 import rateLimit from 'express-rate-limit'
 
 export const limit = rateLimit({
